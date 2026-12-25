@@ -9,7 +9,7 @@ services:
       - .:/app
       - ${DB_DIR:-./data}:/app/data
     ports:
-      - "${WEB_PORT:-8004}:8000"
+      - "${WEB_BIND_IP:-0.0.0.0}:${WEB_PORT:-8004}:8000"
     env_file:
       - .env
     restart: always
